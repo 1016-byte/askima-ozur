@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benimle Affet Sevgilim...</title>
+    <style>
+        /* Genel Pembe Tema Ayarları */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 75, 110, 0.2);
+            max-width: 500px;
+            margin: 20px;
+            backdrop-filter: blur(5px);
+            border: 2px solid #ff85a1;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .letter {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            white-space: pre-line; /* Satır boşluklarını korur */
+        }
+
+        .question {
+            color: #ff0a54;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* Buton Tasarımları */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        #yesBtn:hover {
+            background-color: #ff0a54;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #a3a3a3;
+            color: white;
+        }
+
+        /* Kalp Yağmuru Efekti İçin CSS */
+        .heart {
+            position: fixed;
+            color: #ff0a54;
+            font-size: 24px;
+            animation: floatUp 3s linear forwards;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Canım Sevgilim... ❤️</h1>
+        
+        <div class="letter">
+            Bugün seni çok üzdüm, seni anlamadım, kendimi düşündüm, bencillik ettim ama ben seni çok seviyorum. Sana böyle bir gün, böyle günler yaşattığım için çok özür dilerim. 
+            
+            Ama beni affedersen sen her zaman çok mutlu olacaksın. Bu günü bırakalım, bu günleri geride bırakalım ve mutlu olalım aşkım. İyi ki varsın, seni çok seviyorummm.
+        </div>
+
+        <div class="question" id="questionText">Beni affeder misin?</div>
+
+        <div class="btn-container">
+            <button id="yesBtn" onclick="accept()">Evet</button>
+            <button id="noBtn" onclick="refuse()">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noButton = document.getElementById('noBtn');
+        const yesButton = document.getElementById('yesBtn');
+        const questionText = document.getElementById('questionText');
+
+        // Hayır butonuna basıldığında tetiklenecek fonksiyon
+        function refuse() {
+            noCount++;
+            
+            // Hayır dedikçe "Lütfen" kelimesi uzayacak ve soru güncellenecek
+            let pleaseText = "Lütfen" + "ü".repeat(noCount) + "... 🥺";
+            questionText.innerText = pleaseText;
+
+            // Evet butonunu her hayırda biraz daha büyüterek baskı uyguluyoruz :)
+            let currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+            yesButton.style.fontSize = (currentSize + 3) + 'px';
+            yesButton.style.padding = (parseFloat(window.getComputedStyle(yesButton).paddingTop) + 2) + 'px ' + (parseFloat(window.getComputedStyle(yesButton).paddingLeft) + 4) + 'px';
+
+            // Hayır butonunu ekranın rastgele bir yerine kaçıralım (zorla evet dedirtme taktiği)
+            const x = Math.random() * (window.innerWidth - noButton.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noButton.offsetHeight - 20);
+            
+            noButton.style.position = 'fixed';
+            noButton.style.left = x + 'px';
+            noButton.style.top = y + 'px';
+        }
+
+        // Evet butonuna basıldığında tetiklenecek fonksiyon
+        function accept() {
+            // Başlığı ve soruyu güncelle
+            document.querySelector('h1').innerText = "Seni Çok Seviyorum! 🥰";
+            questionText.innerText = "Dünyanın en mutlu insanı yaptın beni! ❤️";
+            
+            // Butonları gizle
+            document.querySelector('.btn-container').style.display = 'none';
+
+            // 3 saniye boyunca aralıksız kalpler fışkırt
+            let heartInterval = setInterval(createHeart, 70);
+
+            setTimeout(() => {
+                clearInterval(heartInterval);
+            }, 5000);
+        }
+
+        // Kalp oluşturma fonksiyonu
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Farklı kalp emojileri arasından rastgele seçsin
+            const heartTypes = ['❤️', '💖', '💝', '💕', '💗'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Ekranın altından rastgele bir yatay konumdan çıksın
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Kalplerin boyutları biraz farklı olsun
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            // Yükselme hızları değişsin
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            
+            document.body.appendChild(heart);
+
+            // Animasyon bitince elementi temizle
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
